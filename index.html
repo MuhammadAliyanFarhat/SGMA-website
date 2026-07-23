@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGMA | Shaheen Gymnastics & Martial Arts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #05070f;
+            --card-bg: rgba(15, 23, 42, 0.65);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --accent-red: #ff2a5f;
+            --accent-glow: rgba(255, 42, 95, 0.4);
+            --accent-green: #25d366;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --radius-main: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Background Glowing Lights */
+        .ambient-glow {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            filter: blur(140px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glow-top-left {
+            top: -100px;
+            left: -100px;
+            background: var(--accent-glow);
+        }
+
+        .glow-bottom-right {
+            bottom: -100px;
+            right: -100px;
+            background: rgba(0, 242, 254, 0.15);
+        }
+
+        /* Sticky Glass Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 8%;
+            background: rgba(5, 7, 15, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .brand-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .brand-logo .live-dot {
+            width: 9px;
+            height: 9px;
+            background-color: var(--accent-red);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--accent-red);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Modern Glowing Buttons */
+        .btn-modern {
+            background: linear-gradient(135deg, var(--accent-red), #d90429);
+            color: #fff;
+            padding: 0.85rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 25px var(--accent-glow);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-modern:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 0 35px rgba(255, 42, 95, 0.7);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            box-shadow: 0 0 30px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--accent-green);
+            color: #fff;
+            border-radius: 50px;
+            padding: 0.8rem 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            z-index: 9999;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Hero Section */
+        header.hero {
+            padding: 6rem 8% 4rem;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--card-border);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .badge-pill .star { color: #ffb703; }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+            line-height: 1.05;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1.5px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 .text-gradient {
+            background: linear-gradient(135deg, var(--accent-red) 0%, #ff7b00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            margin-bottom: 2.5rem;
+            max-width: 550px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Stats Glass Grid */
+        .glass-stats {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius-main);
+            padding: 2.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .stat-box {
+            padding: 1.2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 14px;
+            border: 1px solid var(--card-border);
+        }
+
+        .stat-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .stat-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Shared Section Headers */
+        .section-header {
+            text-align: center;
+            margin: 6rem 0 3.5rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+        }
+
+        /* Core Disciplines */
+        .disciplines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 2rem;
+            padding: 0 8%;
+        }
+
+        .d-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-main);
+            padding: 3rem 2rem;
+            backdrop-filter: blur(20px);
+            transition: all 0.4s ease;
+        }
+
+        .d-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 42, 95, 0.4);
+            box-shadow: 0 15px 30px rgba(255, 42, 95, 0.15);
+        }
+
+        .d-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            padding: 0 8%;
+        }
+
+        .gallery-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-main);
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            transition: all 0.4s ease;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 42, 95, 0.4);
+        }
+
+        .gallery-img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 260px;
+            overflow: hidden;
+        }
+
+        .gallery-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-card:hover .gallery-img-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .gallery-caption {
+            padding: 1.5rem;
+        }
+
+        .gallery-caption h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 0.3rem;
+        }
+
+        .gallery-caption p {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 0 8%;
+        }
+
+        .t-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-main);
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+        }
+
+        .t-stars {
+            color: #ffb703;
+            margin-bottom: 1rem;
+        }
+
+        .t-quote {
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .t-author {
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .t-role {
+            font-size: 0.8rem;
+            color: var(--accent-red);
+        }
+
+        /* Map & Location Section */
+        .bottom-section {
+            margin: 6rem 8% 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+
+        .info-card, .form-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius-main);
+            padding: 3rem;
+        }
+
+        .info-card h3, .form-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 220px;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-top: 1.5rem;
+            border: 1px solid var(--card-border);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Form Styling */
+        input, select, textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            color: #fff;
+            margin-bottom: 1.2rem;
+            outline: none;
+            font-size: 0.95rem;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent-red);
+        }
+
+        select option {
+            background: var(--bg-dark);
+            color: #fff;
+        }
+
+        /* Modern Detailed Footer */
+        footer {
+            background: rgba(3, 5, 11, 0.95);
+            border-top: 1px solid var(--card-border);
+            padding: 4rem 8% 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .footer-col h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #fff;
+            margin-bottom: 1.2rem;
+            text-transform: uppercase;
+            font-size: 1.05rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-col ul li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent-red);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 900px) {
+            header.hero, .bottom-section { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow glow-top-left"></div>
+    <div class="ambient-glow glow-bottom-right"></div>
+
+    <a href="https://wa.me/923009136727?text=Hi%20SGMA%20Academy,%20I%20would%20like%20to%20inquire%20about%20admissions!" class="whatsapp-float" target="_blank">
+        💬 Chat Now
+    </a>
+
+    <nav>
+        <a href="#" class="brand-logo"><div class="live-dot"></div> SGMA</a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#disciplines">Disciplines</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#location">Location</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="https://wa.me/923009136727" class="btn-modern btn-whatsapp" target="_blank">Join Now</a>
+        </div>
+    </nav>
+
+    <header class="hero" id="about">
+        <div>
+            <div class="badge-pill">
+                <span class="star">★ 4.9</span> Top Rated Martial Arts Hub in Haripur
+            </div>
+            <h1>Unleash Your <span class="text-gradient">True Potential.</span></h1>
+            <p>Master martial arts, gymnastics, and combat strength under expert guidance. Engineered for champions, designed for peak fitness.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-modern">Start Free Trial →</a>
+                <a href="https://wa.me/923009136727" class="btn-modern btn-whatsapp" target="_blank">WhatsApp Us</a>
+            </div>
+        </div>
+
+        <div class="glass-stats">
+            <div class="stat-box">
+                <div class="stat-num">4.9 ★</div>
+                <div class="stat-desc">Customer Rating</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num">4:00 PM</div>
+                <div class="stat-desc">Daily Evening Sessions</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num">Intl.</div>
+                <div class="stat-desc">Champion Record</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num">Sir Shaheen</div>
+                <div class="stat-desc">Head Master Coach</div>
+            </div>
+        </div>
+    </header>
+
+    <section id="disciplines">
+        <div class="section-header">
+            <h2>Core Disciplines</h2>
+            <p>Spacious, fully-equipped training grounds for specialized skill-building.</p>
+        </div>
+
+        <div class="disciplines-grid">
+            <div class="d-card">
+                <div class="d-icon">🥋</div>
+                <h3>Taekwondo</h3>
+                <p>High-precision kicking techniques, disciplined sparring, and full situational self-defense for youth and adults.</p>
+            </div>
+            <div class="d-card">
+                <div class="d-icon">🥊</div>
+                <h3>Boxing</h3>
+                <p>Reflex drills, heavy bag striking tactics, and intense cardiovascular conditioning to maximize speed and power.</p>
+            </div>
+            <div class="d-card">
+                <div class="d-icon">🤸</div>
+                <h3>Gymnastics</h3>
+                <p>Flexibility training, core balance mastery, and safe aerial tumbling with dedicated protective equipment.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <div class="section-header">
+            <h2>Champions In Action</h2>
+            <p>Highlights from national tournaments and team practice sessions.</p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-card">
+                <div class="gallery-img-wrapper">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFxjqcDdHUTS5JP4ODpSUQDilPBnGFny8bw7vU21nbKQ&s" alt="SGMA National Championship Team">
+                </div>
+                <div class="gallery-caption">
+                    <h4>National Championship Team</h4>
+                    <p>Medal winners celebrating success with coaches and officials.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <div class="gallery-img-wrapper">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLJcfzwaZ_We6D5-AhgMKUQz1jUqDuLgZMNm4WLFbfOg&s" alt="Tournament Medal Winners">
+                </div>
+                <div class="gallery-caption">
+                    <h4>All-Pakistan Tournament</h4>
+                    <p>SGMA athletes proudly displaying their tournament medals.</p>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <div class="gallery-img-wrapper">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJS2dn2kDJQiGg-gT_58PejN79g0G484xWpRZefEfhrg&s" alt="Dojo Practice Session">
+                </div>
+                <div class="gallery-caption">
+                    <h4>Dojo Training Hall</h4>
+                    <p>Master instructors and black belt trainees at the academy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews">
+        <div class="section-header">
+            <h2>Student & Parent Reviews</h2>
+            <p>Hear what our dedicated community says about training with SGMA.</p>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="t-card">
+                <div class="t-stars">★★★★★</div>
+                <p class="t-quote">"The discipline and athletic training my son received here is outstanding. Sir Shaheen is a true mentor."</p>
+                <div class="t-author">Ahmed Raza</div>
+                <div class="t-role">Parent</div>
+            </div>
+            <div class="t-card">
+                <div class="t-stars">★★★★★</div>
+                <p class="t-quote">"Best place in Haripur for Taekwondo and martial arts! I won my first national medal thanks to SGMA."</p>
+                <div class="t-author">Hamza Khan</div>
+                <div class="t-role">Black Belt Student</div>
+            </div>
+            <div class="t-card">
+                <div class="t-stars">★★★★★</div>
+                <p class="t-quote">"Great facility, focused environment, and professional coaching for physical fitness and self-defense."</p>
+                <div class="t-author">Usman Tariq</div>
+                <div class="t-role">Gymnastics Trainee</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="bottom-section" id="location">
+        <div class="info-card">
+            <h3>Academy Location</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">Tehsil Rd, opposite Govt. Boys High School #2, Mohalla Gujjar, Haripur, Pakistan</p>
+            <p style="color: #fff;"><strong>Phone:</strong> +92 300 9136727</p>
+            <p style="color: #fff;"><strong>Hours:</strong> Mon – Sat: Opens 4:00 PM</p>
+            
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3309.832968051282!2d72.9300!3d33.9980!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDU5JzUyLjgiTiA3MsKwNTUnNDggMCJF!5e0!3m2!1sen!2spk!4v1620000000000!5m2!1sen!2spk" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+
+        <div class="form-card" id="contact">
+            <h3>Apply For Admission</h3>
+            <form onsubmit="event.preventDefault(); alert('Inquiry submitted! SGMA will contact you shortly.');">
+                <input type="text" placeholder="Full Name" required>
+                <input type="tel" placeholder="Phone / WhatsApp Number" required>
+                <select required>
+                    <option value="" disabled selected>Select Discipline</option>
+                    <option value="taekwondo">Taekwondo</option>
+                    <option value="boxing">Boxing</option>
+                    <option value="gymnastics">Gymnastics</option>
+                </select>
+                <textarea rows="3" placeholder="Questions or details..."></textarea>
+                <button type="submit" class="btn-modern" style="width: 100%; justify-content: center;">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>SGMA ACADEMY</h3>
+                <p>Shaheen Gymnastics & Martial Arts Academy is dedicated to shaping champions through discipline, fitness, and elite training.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#disciplines">Disciplines</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#reviews">Testimonials</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul>
+                    <li><a href="tel:+923009136727">📞 +92 300 9136727</a></li>
+                    <li><a href="mailto:info@sgma.pk">✉️ info@sgma.pk</a></li>
+                    <li><a href="#location">📍 Haripur, KP, Pakistan</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#" target="_blank">Facebook</a></li>
+                    <li><a href="#" target="_blank">Instagram</a></li>
+                    <li><a href="#" target="_blank">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; Shaheen Gymnastics and Martial Arts Academy (SGMA). All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
